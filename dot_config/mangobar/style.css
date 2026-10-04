@@ -1,0 +1,151 @@
+/* =========================================================
+ * mangobar style — brown-to-salmon gradient palette
+ *
+ * Palette:
+ *   #4A4234  dark brown   (base / dark segments)
+ *   #6E5C4A  step 1
+ *   #917660  step 2
+ *   #B48F75  step 3
+ *   #D8A98B  salmon       (light segments)
+ *   Text: #EDE4D3 cream on dark, #4A4234 brown on light
+ *
+ * Modules: bar / tags / layout / title / overview /
+ *          clock / cpu / mem / brightness / volume /
+ *          network / keymode / keyboardlayout / tray / custom-<name>
+ * ========================================================= */
+
+/* ==================== Font ==================== */
+* {
+    font-family: "Jetbrains Mono";
+    font-size: 20px;
+    font-weight: bold;
+}
+
+* {
+    color: #EDE4D3;
+    background-color: #4A4234;
+    padding: 0px 10px;
+    margin: 5px 1px;
+    border-radius: 10px;
+}
+
+#bar {
+    background: none;
+    margin: 5px 10px;
+}
+#bar.sel {
+    background: none;
+}
+
+#tags {
+    padding: 0px 13px;
+    margin: 0px 2px;
+}
+
+#tags.active {
+    background-color: #D8A98B;
+    color: #4A4234;
+}
+#tags.occupied {
+    background-color: #6E5C4A;
+    color: #EDE4D3;
+}
+#tags.urgent {
+    background-color: #fb4934;
+    color: #1b1a1a;
+}
+#tags.empty {
+    background-color: #201b14;
+    color: #EDE4D3;
+}
+
+/* Overview mode */
+#overview {
+    background-color: #D8A98B;
+    color: #4A4234;
+}
+
+/* Layout symbol */
+#layout {
+    padding: 0px 12px;
+    background-color: #B48F75;
+    color: #4A4234;
+    min-width: 34px;
+    margin: 5px 5px;
+}
+
+/* Window title */
+#title {
+    background-color: #B48F75;
+    color: #4A4234;
+}
+
+/* Right-side system modules */
+#clock {
+    background-color: #917660;
+    color: #EDE4D3;
+}
+/* Date module (clock#date), separate from time */
+#clock.date {
+    background-color: #D8A98B;
+    color: #4A4234;
+}
+#cpu {
+    padding: 0px 15px;
+    background-color: #917660;
+    color: #EDE4D3;
+}
+#mem {
+    background-color: #6E5C4A;
+    color: #EDE4D3;
+}
+#brightness {
+    background-color: #D8A98B;
+    color: #4A4234;
+}
+#volume {
+    background-color: #B48F75;
+    color: #4A4234;
+}
+#network {
+    background-color: #D8A98B;
+    color: #4A4234;
+}
+#battery {
+    background-color: #6E5C4A;
+    color: #EDE4D3;
+}
+#keymode {
+    background-color: #D8A98B;
+    color: #4A4234;
+}
+#keyboardlayout {
+    background-color: #B48F75;
+    color: #4A4234;
+}
+
+/* Custom modules use #custom-<name> (e.g. custom/power -> #custom-power) */
+#custom-power {
+    margin: 0px 5px;
+    background-color: #D8A98B;
+    color: #4A4234;
+}
+
+#tray {
+    background-color: #6E5C4A;
+    padding: 0px 15px;
+}
+
+menu {
+    background-color: #201B14;
+    border-color: #EDE4D3;
+    border-radius: 10px;
+    font-size: 14px;
+}
+menuitem {
+    color: #EDE4D3;
+}
+menuitem:hover {
+    color: #4A4234;
+    background-color: #D8A98B;
+}

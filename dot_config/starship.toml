@@ -1,13 +1,13 @@
 format = """
-[](#3B4252)\
+[](#4A4234)\
 $python\
 $username\
-[](bg:#434C5E fg:#3B4252)\
+[](fg:#EDE4D3 bg:#4A4234)\
 $directory\
-[](fg:#434C5E bg:#4C566A)\
+[](fg:#4A4234 bg:#6E5C4A)\
 $git_branch\
 $git_status\
-[](fg:#4C566A bg:#86BBD8)\
+[](fg:#6E5C4A bg:#917660)\
 $c\
 $elixir\
 $elm\
@@ -18,112 +18,127 @@ $julia\
 $nodejs\
 $nim\
 $rust\
-[](fg:#86BBD8 bg:#06969A)\
+[](fg:#917660 bg:#B48F75)\
 $docker_context\
-[](fg:#06969A bg:#33658A)\
+[](fg:#B48F75 bg:#D8A98B)\
 $time\
-[ ](fg:#33658A)\
-"""
-command_timeout = 5000
-# Disable the blank line at the start of the prompt
-# add_newline = false
+[ ](fg:#D8A98B)\
+$line_break\
+$character"""
+# gradient scheme:
+# 4A4234 → #6E5C4A → #917660 → #B48F75 → #D8A98B 
+[time]
+disabled = false
+time_format = "%T" # standard time format
+style = "fg:#4A4234 bg:#D8A98B"
+format = "[ $time ]($style)"
 
-# You can also replace your username with a neat symbol like  to save some space
 [username]
 show_always = true
-style_user = "bg:#3B4252"
-style_root = "bg:#3B4252"
-format = '[$user ]($style)'
+style_user = "bg:#4A4234"
+style_root = "bg:#4A4234"
+format = "[$user ]($style)"
 
 [directory]
-style = "bg:#434C5E"
+style = "bg:#4A4234"
 format = "[ $path ]($style)"
 truncation_length = 3
 truncation_symbol = "…/"
+home_symbol = "~"
 
-# Here is how you can shorten some long paths by text replacement
-# similar to mapped_locations in Oh My Posh:
+[hostname]
+ssh_only = true
+style = "yellow bold"
+format = "[$hostname]($style) "
+
 [directory.substitutions]
 "Documents" = "󰈙 "
 "Downloads" = " "
 "Music" = " "
 "Pictures" = " "
-# Keep in mind that the order matters. For example:
-# "Important Documents" = "  "
-# will not be replaced, because "Documents" was already substituted before.
 # So either put "Important Documents" before "Documents" or use the substituted version:
 # "Important  " = "  "
 
-[c]
-symbol = " "
-style = "bg:#86BBD8"
-format = '[ $symbol ($version) ]($style)'
-
+  
 [docker_context]
-symbol = " "
-style = "bg:#06969A"
-format = '[ $symbol $context ]($style)$path'
-
-[elixir]
-symbol = " "
-style = "bg:#86BBD8"
-format = '[ $symbol ($version) ]($style)'
-
-[elm]
-symbol = " "
-style = "bg:#86BBD8"
-format = '[ $symbol ($version) ]($style)'
+symbol = " "
+style = "bg:#4A4234"
+format = "[ $context ]($style)"
 
 [git_branch]
-symbol = ""
-style = "bg:#4C566A"
-format = '[ $symbol $branch ]($style)'
+symbol = " "
+style = "bg:#4A4234"
+format = "[$symbol$branch ]($style)"
 
 [git_status]
-style = "bg:#4C566A"
-format = '[$all_status$ahead_behind ]($style)'
+style = "bg:#4A4234"
+format = "[$all_status$ahead_behind ]($style)"
+
+# -- Language modules (dark text on light sage) --------------------------
+
+[c]
+symbol = " "
+style = "bg:#4A4234"
+format = "[ $symbol($version) ]($style)"
+
+[elixir]
+symbol = " "
+style = "bg:#4A4234"
+format = "[ $symbol($version) ]($style)"
+
+[elm]
+symbol = " "
+style = "bg:#4A4234"
+format = "[ $symbol($version) ]($style)"
 
 [golang]
-symbol = " "
-style = "bg:#86BBD8"
-format = '[ $symbol ($version) ]($style)'
+symbol = " "
+style = "bg:#4A4234"
+format = "[ $symbol($version) ]($style)"
 
 [haskell]
-symbol = " "
-style = "bg:#86BBD8"
-format = '[ $symbol ($version) ]($style)'
+symbol = " "
+style = "bg:#4A4234"
+format = "[ $symbol($version) ]($style)"
 
 [java]
-symbol = " "
-style = "bg:#86BBD8"
-format = '[ $symbol ($version) ]($style)'
+symbol = " "
+style = "bg:#4A4234"
+format = "[ $symbol($version) ]($style)"
 
 [julia]
-symbol = " "
-style = "bg:#86BBD8"
-format = '[ $symbol ($version) ]($style)'
+symbol = " "
+style = "bg:#4A4234"
+format = "[ $symbol($version) ]($style)"
 
 [nodejs]
-symbol = ""
-style = "bg:#86BBD8"
-format = '[ $symbol ($version) ]($style)'
+symbol = " "
+style = "bg:#4A4234"
+format = "[ $symbol($version) ]($style)"
 
 [nim]
-symbol = " "
-style = "bg:#86BBD8"
-format = '[ $symbol ($version) ]($style)'
-
-[python]
-style = "bg:#3B4252"
-format = '[(\($virtualenv\) )]($style)'
+symbol = " "
+style = "bg:#4A4234"
+format = "[ $symbol($version) ]($style)"
 
 [rust]
-symbol = ""
-style = "bg:#86BBD8"
-format = '[ $symbol ($version) ]($style)'
+symbol = " "
+style = "bg:#4A4234"
+format = "[ $symbol($version) ]($style)"
 
-[time]
+[python]
+symbol = " "
+style = "bg:#4A4234"
+format = "[$symbol$version ]($style)"
+
+# -- New line + mode indicator -------------------------------------------
+
+[line_break]
 disabled = false
-time_format = "%R" # Hour:Minute Format
-style = "bg:#33658A"
-format = '[ $time ]($style)'
+
+[character]
+success_symbol = "[❯](bold green)"
+error_symbol = "[❯](bold red)"
+vimcmd_symbol = "[■](bold yellow)"
+vimcmd_visual_symbol = "[▷](bold yellow)"
+vimcmd_replace_symbol = "[□](bold yellow)"
