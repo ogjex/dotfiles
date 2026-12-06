@@ -11,6 +11,7 @@ set relativenumber
 set tabstop=2
 set shiftwidth=2
 set expandtab
+set smartindent
 set hlsearch
 set clipboard=unnamedplus
 set t_Co=256
@@ -18,3 +19,13 @@ colorscheme zaibatsu
 
 set colorcolumn=80
 inoremap jk <Esc>
+
+
+" PLUGINS for vim plug (remember to run chezmoi first)
+call plug#begin()
+
+" List your plugins here
+Plug 'tpope/vim-sensible'
+Plug 'jasonccox/vim-wayland-clipboard'
+
+call plug#end()
