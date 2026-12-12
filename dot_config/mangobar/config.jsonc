@@ -49,16 +49,19 @@
     },
 
     "network": {
-        // Icon only; click to show the interface name.
+        // Icon only. Left: details popup, right: nmtui.
         "format": "{icon}",
         "format-wifi": "{signal}",
-        "format-alt": "{icon} {ifname}"
+        "on-click": "sh ~/.config/mangobar/scripts/info.sh net",
+        "on-click-right": "alacritty -e nmtui"
     },
     "hideclients": {
         "format": " {}"
     },
     "cpu": {
-        "format": " {load}%"
+        "format": " {load}%",
+        "on-click": "sh ~/.config/mangobar/scripts/info.sh cpu",
+        "on-click-right": "alacritty -e btop"
     },
     "memory": {
         "format": " {}%"
@@ -75,7 +78,10 @@
         "format-muted": "󰝟 {volume}% {bt}",
         "icons": ["󰝟", "󰕿", "󰕾"],
         // "icon-bluetooth": "󰂯",
-        "on-click": "pamixer -t",
+        // Left: pick output, middle: mute, right: pavucontrol.
+        "on-click": "sh ~/.config/mangobar/scripts/audio-out.sh",
+        "on-click-middle": "pamixer -t",
+        "on-click-right": "pavucontrol",
         "on-scroll-up": "pamixer -i 2",
         "on-scroll-down": "pamixer -d 2"
     },
@@ -92,7 +98,8 @@
     },
     "clock#time": {
         // %V = ISO week number
-        "format": " {:L%H:%M} W%V"
+        "format": " {:L%H:%M} W%V",
+        "on-click": "sh ~/.config/mangobar/scripts/info.sh clock"
     },
     "tray": {
         "icon-size": 25,
@@ -102,25 +109,32 @@
     // Always-on down/up speed of the default-route interface.
     "custom/netspeed": {
         "exec": "sh ~/.config/mangobar/scripts/netspeed.sh",
-        "interval": 2
+        "interval": 2,
+        "on-click": "sh ~/.config/mangobar/scripts/info.sh net",
+        "on-click-right": "alacritty -e nmtui"
     },
     // "<icon> <percent>% <h:mm>": time to empty, or to full when charging.
     "custom/battery": {
         "exec": "sh ~/.config/mangobar/scripts/battery.sh",
-        "interval": 30
+        "interval": 30,
+        "on-click": "sh ~/.config/mangobar/scripts/info.sh battery"
     },
 
     // Used RAM in GB.
     "custom/memory": {
         "exec": "sh ~/.config/mangobar/scripts/memory.sh",
         "interval": 5,
+        "on-click": "sh ~/.config/mangobar/scripts/info.sh mem",
+        "on-click-right": "alacritty -e btop",
         "format": " {}"
     },
 
     // CPU temp, GPU load + temp. Won't wake a sleeping NVIDIA dGPU.
     "custom/temps": {
         "exec": "sh ~/.config/mangobar/scripts/temps.sh",
-        "interval": 5
+        "interval": 5,
+        "on-click": "sh ~/.config/mangobar/scripts/info.sh temps",
+        "on-click-right": "alacritty -e btop"
     },
 
     "custom/power": {
