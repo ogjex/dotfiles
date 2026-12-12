@@ -16,13 +16,15 @@
         "hideclients",
         "tray",
         "network",
+        "custom/netspeed",
         // "keymode",
         // "keyboardlayout",
         "cpu",
         "memory",
         "pulseaudio",
         "backlight",
-        "battery",
+        // "battery",          // replaced by custom/battery (adds time left / to full)
+        "custom/battery",
         "clock#time",
         "custom/power"
     ],
@@ -45,8 +47,10 @@
     },
 
     "network": {
-        "format": "󰈀 {ifname}",
-        "format-alt": "↓{down} ↑{up}"
+        // Icon only; click to show the interface name.
+        "format": "{icon}",
+        "format-wifi": "{signal}",
+        "format-alt": "{icon} {ifname}"
     },
     "hideclients": {
         "format": " {}"
@@ -85,11 +89,23 @@
         "format": " {:L%b%d·%A}"
     },
     "clock#time": {
-        "format": " {:L%H:%M}"
+        // %V = ISO week number
+        "format": " {:L%H:%M} W%V"
     },
     "tray": {
         "icon-size": 25,
         "spacing": 10
+    },
+
+    // Always-on down/up speed of the default-route interface.
+    "custom/netspeed": {
+        "exec": "sh ~/.config/mangobar/scripts/netspeed.sh",
+        "interval": 2
+    },
+    // "<icon> <percent>% <h:mm>": time to empty, or to full when charging.
+    "custom/battery": {
+        "exec": "sh ~/.config/mangobar/scripts/battery.sh",
+        "interval": 30
     },
 
     "custom/power": {

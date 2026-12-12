@@ -115,6 +115,14 @@
     background-color: #6E5C4A;
     color: #EDE4D3;
 }
+#custom-battery {
+    background-color: #6E5C4A;
+    color: #EDE4D3;
+}
+#custom-netspeed {
+    background-color: #B48F75;
+    color: #4A4234;
+}
 #keymode {
     background-color: #D8A98B;
     color: #4A4234;
