@@ -20,6 +20,7 @@
         // "keymode",
         // "keyboardlayout",
         "cpu",
+        "custom/temps",
         // "memory",           // replaced by custom/memory (shows GB)
         "custom/memory",
         "pulseaudio",
@@ -114,6 +115,12 @@
         "exec": "sh ~/.config/mangobar/scripts/memory.sh",
         "interval": 5,
         "format": " {}"
+    },
+
+    // CPU temp, GPU load + temp. Won't wake a sleeping NVIDIA dGPU.
+    "custom/temps": {
+        "exec": "sh ~/.config/mangobar/scripts/temps.sh",
+        "interval": 5
     },
 
     "custom/power": {
