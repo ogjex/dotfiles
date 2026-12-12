@@ -20,7 +20,8 @@
         // "keymode",
         // "keyboardlayout",
         "cpu",
-        "memory",
+        // "memory",           // replaced by custom/memory (shows GB)
+        "custom/memory",
         "pulseaudio",
         "backlight",
         // "battery",          // replaced by custom/battery (adds time left / to full)
@@ -106,6 +107,13 @@
     "custom/battery": {
         "exec": "sh ~/.config/mangobar/scripts/battery.sh",
         "interval": 30
+    },
+
+    // Used RAM in GB.
+    "custom/memory": {
+        "exec": "sh ~/.config/mangobar/scripts/memory.sh",
+        "interval": 5,
+        "format": " {}"
     },
 
     "custom/power": {
