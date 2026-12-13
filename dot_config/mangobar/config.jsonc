@@ -72,17 +72,20 @@
         "icons": ["󰃚", "󰃛", "󰃜", "󰃝", "󰃞", "󰃟"],
         "on-scroll-up": "bash ~/.config/mango/scripts/brightness.sh bup",
         "on-scroll-down": "bash ~/.config/mango/scripts/brightness.sh bdown",
-        "on-click": "brightnessctl set 1%"
+        // Left: brightness menu (10-100%). Right: +20%, wraps from 100% to 10%.
+        "on-click": "sh ~/.config/mangobar/scripts/backlight.sh menu",
+        "on-click-right": "sh ~/.config/mangobar/scripts/backlight.sh cycle"
     },
     "pulseaudio": {
         "format": "{icon} {volume}% {bt}",
         "format-muted": "󰝟 {volume}% {bt}",
         "icons": ["󰝟", "󰕿", "󰕾"],
         // "icon-bluetooth": "󰂯",
-        // Left: pick output, middle: mute, right: pavucontrol.
+        // Left: pick output. Right: volume menu (0-100%); double right-click
+        // mutes, or unmutes to the last level. Middle: pavucontrol.
         "on-click": "sh ~/.config/mangobar/scripts/audio-out.sh",
-        "on-click-middle": "pamixer -t",
-        "on-click-right": "pavucontrol",
+        "on-click-middle": "pavucontrol",
+        "on-click-right": "sh ~/.config/mangobar/scripts/volume.sh right",
         "on-scroll-up": "pamixer -i 2",
         "on-scroll-down": "pamixer -d 2"
     },
