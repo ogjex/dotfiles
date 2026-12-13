@@ -1,5 +1,11 @@
 #!/bin/sh
-# mangobar sound: pick the audio output in wmenu, then move playing streams to it.
+# mangobar sound: pick the audio output in a menu, then move playing streams to it.
+# fuzzel opens under the bar in the top-right corner; wmenu (full width) is the fallback.
+if [ -z "$MENU" ] && command -v fuzzel >/dev/null; then
+    MENU="fuzzel --dmenu --anchor top-right --x-margin 10 --y-margin 45 --lines 8 --width 32
+        --minimal-lines --prompt Output: --font JetBrainsMono:size=12:weight=bold
+        -b 4A4234ff -t EDE4D3ff -s D8A98Bff -S 4A4234ff -m D8A98Bff -M 4A4234ff -C D8A98Bff"
+fi
 MENU=${MENU:-wmenu -l 10 -i -p Output: -M 4A4234 -m EDE4D3 -S D8A98B -s 4A4234}
 
 current=$(pactl get-default-sink)
