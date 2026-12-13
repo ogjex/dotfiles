@@ -1,5 +1,5 @@
 #!/bin/sh
-# mangobar click details: info.sh <cpu|mem|temps|net|battery|clock>
+# mangobar click details: info.sh <cpu|mem|temps|net|battery|clock|displays>
 # Shows a dunst popup; each click replaces the previous popup.
 SYS=${SYS_DIR:-/sys}
 NOTIFY=${NOTIFY:-notify-send}
@@ -101,6 +101,36 @@ battery)
 clock)
     { date '+%A %d %B %Y, week %V'; echo; cal -m -w 2>/dev/null || cal 2>/dev/null; } | show "󰃭 $(date +%H:%M)"
     ;;
+displays)
+    # Layout from wlr-randr, plus mango monitorrule lines (copied with wl-copy).
+    out=$(wlr-randr 2>/dev/null)
+    if [ -z "$out" ]; then
+        echo "wlr-randr not found or no outputs" | show "󰍺 Displays"; exit 0
+    fi
+    parsed=$(printf '%s\n' "$out" | awk '
+        /^[^ ]/ { if (name) emit(); name = $1; desc = $0; sub(/^[^ ]+ "?/, "", desc); sub(/ \([^)]*\)"?$/, "", desc)
+                  en = "yes"; w = h = r = x = y = ""; sc = 1; next }
+        /^  Enabled:/  { en = $2 }
+        /current\)/    { split($1, wh, "x"); w = wh[1]; h = wh[2]; r = $3 + 0 }
+        /^  Position:/ { split($2, p, ","); x = p[1]; y = p[2] }
+        /^  Scale:/    { sc = $2 + 0 }
+        function emit() {
+            if (en != "yes") { printf "L\t%-9s off   %s\n", name, desc; return }
+            printf "L\t%-9s %sx%s@%.0f at %s,%s ×%g\n\t          %s\n", name, w, h, r, x, y, sc, desc
+            printf "R\tmonitorrule=name:^%s$,width:%s,height:%s,refresh:%g,x:%s,y:%s,scale:%g\n", name, w, h, r, x, y, sc
+            if (x < 0 || y < 0) neg = 1
+        }
+        END { if (name) emit(); if (neg) print "L\t\n\t⚠ negative position: XWayland apps may misbehave" }')
+    rules=$(printf '%s\n' "$parsed" | awk -F'\t' '$1 == "R" { print $2 }')
+    copied=""
+    [ -n "$rules" ] && command -v wl-copy >/dev/null && printf '%s\n' "$rules" | wl-copy && copied=" (copied)"
+    {
+        printf '%s\n' "$parsed" | awk -F'\t' '$1 != "R" { $1 = ""; sub(/^ /, ""); print }'
+        echo
+        echo "mango rules$copied:"
+        printf '%s\n' "$rules"
+    } | show "󰍺 Displays"
+    ;;
 *)
-    echo "usage: $0 cpu|mem|temps|net|battery|clock" >&2; exit 1 ;;
+    echo "usage: $0 cpu|mem|temps|net|battery|clock|displays" >&2; exit 1 ;;
 esac

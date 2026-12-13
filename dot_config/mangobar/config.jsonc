@@ -15,6 +15,7 @@
     "modules-right": [
         "hideclients",
         "tray",
+        "custom/displays",
         "network",
         "custom/netspeed",
         // "keymode",
@@ -135,6 +136,15 @@
         "interval": 5,
         "on-click": "sh ~/.config/mangobar/scripts/info.sh temps",
         "on-click-right": "alacritty -e btop"
+    },
+
+    // Only shown with 2+ screens. Left: wdisplays (drag to arrange).
+    // Right: names/positions popup + copy mango monitorrule lines.
+    "custom/displays": {
+        "exec": "sh ~/.config/mangobar/scripts/displays.sh",
+        "interval": 5,
+        "on-click": "wdisplays",
+        "on-click-right": "sh ~/.config/mangobar/scripts/info.sh displays"
     },
 
     "custom/power": {
