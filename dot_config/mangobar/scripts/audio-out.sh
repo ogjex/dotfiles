@@ -22,4 +22,4 @@ pactl set-default-sink "$sink"
 pactl list short sink-inputs | cut -f1 | while read -r id; do
     pactl move-sink-input "$id" "$sink"
 done
-notify-send -a mangobar -t 2000 -h string:x-dunst-stack-tag:mangobar-info "Audio output" "${pick#??}"
+notify-send -a mangobar -t 2000 -h string:x-dunst-stack-tag:mangobar-info "󰓃 Audio output" "${pick#??}"

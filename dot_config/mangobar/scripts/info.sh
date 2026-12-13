@@ -19,7 +19,7 @@ cpu)
         echo
         ps -eo pcpu,comm --sort=-pcpu --no-headers | head -5 |
             awk '{ printf "%5.1f%%  %s\n", $1, $2 }'
-    } | show "CPU"
+    } | show " CPU"
     ;;
 mem)
     {
@@ -32,7 +32,7 @@ mem)
         echo
         ps -eo rss,comm --sort=-rss --no-headers | head -5 |
             awk '{ printf "%6.0f MB  %s\n", $1/1024, $2 }'
-    } | show "Memory"
+    } | show "󰍛 Memory"
     ;;
 temps)
     {
@@ -57,7 +57,7 @@ temps)
             fi
             break
         done
-    } | show "Temperatures"
+    } | show "󰔏 Temperatures"
     ;;
 net)
     {
@@ -73,11 +73,11 @@ net)
         else
             echo "Disconnected"
         fi
-    } | show "Network"
+    } | show "󰖩 Network"
     ;;
 battery)
     for b in "$SYS"/class/power_supply/BAT*; do [ -r "$b/capacity" ] && break; done
-    [ -r "$b/capacity" ] || { echo "No battery" | show "Battery"; exit 0; }
+    [ -r "$b/capacity" ] || { echo "No battery" | show "󰁹 Battery"; exit 0; }
     r() { cat "$b/$1" 2>/dev/null; }
     {
         printf 'Status: %s, %s%%\n' "$(r status)" "$(r capacity)"
@@ -96,10 +96,10 @@ battery)
             if (d > 0) printf "Health: %.0f%% of %.1f Wh design\n", f * 100 / d, d / 1e6 }'
         [ -n "$(r cycle_count)" ] && [ "$(r cycle_count)" != 0 ] && echo "Cycles: $(r cycle_count)"
         [ -r "$SYS/firmware/acpi/platform_profile" ] && echo "Profile: $(cat "$SYS/firmware/acpi/platform_profile")"
-    } | show "Battery"
+    } | show "󰁹 Battery"
     ;;
 clock)
-    { date '+%A %d %B %Y, week %V'; echo; cal -m -w 2>/dev/null || cal 2>/dev/null; } | show "$(date +%H:%M)"
+    { date '+%A %d %B %Y, week %V'; echo; cal -m -w 2>/dev/null || cal 2>/dev/null; } | show "󰃭 $(date +%H:%M)"
     ;;
 *)
     echo "usage: $0 cpu|mem|temps|net|battery|clock" >&2; exit 1 ;;
