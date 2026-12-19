@@ -22,10 +22,73 @@ inoremap jk <Esc>
 
 
 " PLUGINS for vim plug (remember to run chezmoi first)
+" Missing plugins are installed automatically on the next start.
+let g:ale_completion_enabled = 1   " must be set before ALE loads
+
 call plug#begin()
 
 " List your plugins here
 Plug 'tpope/vim-sensible'
 Plug 'jasonccox/vim-wayland-clipboard'
+Plug 'dense-analysis/ale'          " linting, fixing, LSP
+Plug 'pearofducks/ansible-vim'     " yaml.ansible filetype for playbooks/roles
+Plug 'hashivim/vim-terraform'      " terraform/OpenTofu syntax, *.tf *.tofu
 
 call plug#end()
+
+if !empty(filter(copy(g:plugs), '!isdirectory(v:val.dir)'))
+  autocmd VimEnter * PlugInstall --sync | source $MYVIMRC
+endif
+
+" ---------------------------------------------------------------------------
+" ALE: only the tools listed here run, and only if they are installed.
+" Python: ruff + pyright | YAML: yamllint | Ansible: ansible-lint
+" OpenTofu: tofu validate + tflint | Bash: shellcheck
+let g:ale_linters_explicit = 1
+let g:ale_linters = {
+\   'python':    ['ruff', 'pyright'],
+\   'yaml':      ['yamllint'],
+\   'ansible':   ['ansible_lint'],
+\   'terraform': ['terraform', 'tflint'],
+\   'sh':        ['shellcheck'],
+\}
+
+" Fix on save: ruff (imports + format), tofu fmt, shfmt, trailing whitespace.
+let g:ale_fixers = {
+\   '*':         ['remove_trailing_lines', 'trim_whitespace'],
+\   'python':    ['ruff', 'ruff_format'],
+\   'terraform': ['terraform'],
+\   'sh':        ['shfmt'],
+\}
+let g:ale_fix_on_save = 1
+
+" OpenTofu instead of Terraform for validate and fmt.
+let g:ale_terraform_terraform_executable = 'tofu'
+let g:ale_terraform_fmt_executable = 'tofu'
+let g:ale_sh_shfmt_options = '-i 2 -ci'
+
+" Quiet UI: signs in a fixed column, message for the current line only.
+set signcolumn=yes
+let g:ale_virtualtext_cursor = 'current'
+let g:ale_echo_msg_format = '[%linter%] %s'
+let g:ale_sign_error = 'E'
+let g:ale_sign_warning = 'W'
+
+set omnifunc=ale#completion#OmniFunc
+" Vim's python ftplugin overrides it; use pyright completion there instead.
+" (Ansible keeps ansible-vim's module-name completion.)
+augroup vimrc_ale
+  autocmd!
+  autocmd FileType python setlocal omnifunc=ale#completion#OmniFunc
+augroup END
+set completeopt=menu,menuone,noinsert,noselect
+
+" LSP-style keys
+nmap <silent> gd <Plug>(ale_go_to_definition)
+nmap <silent> gr <Plug>(ale_find_references)
+nmap <silent> K  <Plug>(ale_hover)
+nmap <silent> [g <Plug>(ale_previous_wrap)
+nmap <silent> ]g <Plug>(ale_next_wrap)
+nmap <leader>rn <Plug>(ale_rename)
+nmap <leader>f  <Plug>(ale_fix)
+nmap <leader>at :ALEToggle<CR>
